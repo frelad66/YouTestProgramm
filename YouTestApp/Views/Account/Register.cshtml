@@ -1,0 +1,32 @@
+﻿@model YouTestApp.Models.User
+
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<h2>Регистрация</h2>
+
+@if (!string.IsNullOrEmpty(ViewBag.Error))
+{
+    <div style="color: red; margin-bottom: 15px;">@ViewBag.Error</div>
+}
+
+<form method="post" action="/Account/Register">
+    <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="Email" class="form-control" required />
+    </div>
+    <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" name="Password" class="form-control" required />
+    </div>
+    <div class="form-group">
+        <label>Подтверждение пароля</label>
+        <input type="password" name="confirmPassword" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+</form>
+
+<p style="margin-top: 15px;">
+    Уже есть аккаунт? <a href="/Account/Login">Войти</a>
+</p>

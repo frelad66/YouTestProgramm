@@ -1,5 +1,7 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using Microsoft.AspNetCore.Http
+
+<!DOCTYPE html>
+<html lang="ru">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,21 +14,56 @@
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">YouTestApp</a>
+                <!-- Логотип слева, ведёт на главную -->
+                <a class="navbar-brand" href="/" style="font-size: 24px; font-weight: bold; color: #e8a0b4;">YouTest</a>
+
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                        aria-expanded="false" aria-label="Переключение навигации">
                     <span class="navbar-toggler-icon"></span>
                 </button>
+
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                    <ul class="navbar-nav ms-auto">
+                        @{
+                            var userEmail = Context.Session.GetString("UserEmail");
+                        }
+
+                        @if (!string.IsNullOrEmpty(userEmail))
+                        {
+                            <!-- Приветствие для авторизованного пользователя -->
+                            <li class="nav-item">
+                                <span class="nav-link text-success">Привет, @userEmail</span>
+                            </li>
+                            <!-- Кнопка "Выйти" -->
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="/Account/Logout">Выйти</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <!-- Кнопка "Вход" -->
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="/Account/Login">Вход</a>
+                            </li>
+                            <!-- Кнопка "Регистрация" -->
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="/Account/Register">Регистрация</a>
+                            </li>
+                        }
+
+                        <!-- Кнопка "О проекте" -->
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link text-dark" href="/Home/About">О проекте</a>
                         </li>
+
+                        <!-- Кнопка "Мой профиль" -->
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link text-dark" href="/Profile">Мой профиль</a>
                         </li>
+
+                        <!-- Кнопка "Помощь" (красная, но не яркая) -->
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="/TakeTest">Тесты</a>
+                            <a class="nav-link" href="/Home/Help" style="color: #d9534f;">Помощь</a>
                         </li>
                     </ul>
                 </div>
@@ -41,7 +78,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - YouTestApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - YouTestApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Конфиденциальность</a>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

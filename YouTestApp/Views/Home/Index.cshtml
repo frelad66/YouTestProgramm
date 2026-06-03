@@ -1,8 +1,196 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "YouTest - платформа для тестов";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<style>
+    .banner {
+        text-align: center;
+        padding: 80px 20px;
+        background: linear-gradient(135deg, #fce4ec, #fff0f3);
+        border-radius: 20px;
+        margin-bottom: 40px;
+    }
+
+        .banner h1 {
+            font-size: 48px;
+            color: #e8a0b4;
+            margin-bottom: 20px;
+        }
+
+        .banner p {
+            font-size: 18px;
+            color: #4a4a4a;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+    .btn-start {
+        background: #e8a0b4;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-start:hover {
+            background: #d48a9e;
+            color: white;
+        }
+
+    .idea {
+        background: #fff5f7;
+        padding: 50px;
+        text-align: center;
+        border-radius: 20px;
+        margin-bottom: 40px;
+    }
+
+        .idea h2 {
+            text-align: center;
+            color: #e8a0b4;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .idea p {
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #4a4a4a;
+        }
+
+    .categories {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+        .categories h2 {
+            margin-bottom: 30px;
+            color: #4a4a4a;
+        }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .card {
+        background: white;
+        padding: 30px 20px;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        cursor: pointer;
+        transition: transform 0.3s;
+        text-align: center;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #e8a0b4;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .card button {
+            margin-top: 15px;
+            background: #e8a0b4;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+            .card button:hover {
+                background: #d48a9e;
+            }
+
+    .card-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="banner">
+    <h1>Узнай себя. Собери свой образ.</h1>
+    <p>Интерактивная платформа, где психологические тесты, советы по стилю и поиск увлечений складываются в единый портрет твоей личности. Проходи тесты, открывай своего тотема и меняйся вместе с нами.</p>
+    <a href="#" id="startResearchBtn" class="btn-start">Начать исследование</a>
 </div>
+
+<div class="idea">
+    <h2>❤️ Наша идея</h2>
+    <p>Мы не просто даём тесты — мы собираем мозаику твоей личности. Твои ответы о внутреннем мире, внешности, общении и хобби превращаются в живую картину: твой характер, твой стиль, твои люди и твой тотем. Никакой магии, только психология и немного игры.</p>
+</div>
+
+<div class="categories" id="categories">
+    <h2>Категории тестов</h2>
+    <div class="cards">
+        <div class="card" onclick="location.href='/Tests?category=inner'">
+            <div style="font-size: 48px; margin-bottom: 15px;">🧠</div>
+            <h3>Мой внутренний мир</h3>
+            <p>Эмоции, характер, стресс. Тесты психологов.</p>
+            <button>Выбрать тест</button>
+        </div>
+        <div class="card" onclick="location.href='/Tests?category=style'">
+            <div style="font-size: 48px; margin-bottom: 15px;">💄</div>
+            <h3>Стиль и образ</h3>
+            <p>Цветотип, причёска, одежда.</p>
+            <button>Выбрать тест</button>
+        </div>
+        <div class="card" onclick="location.href='/Tests?category=people'">
+            <div style="font-size: 48px; margin-bottom: 15px;">🫂</div>
+            <h3>Я и другие</h3>
+            <p>Где искать своих людей.</p>
+            <button>Выбрать тест</button>
+        </div>
+        <div class="card" onclick="location.href='/Tests?category=hobby'">
+            <div style="font-size: 48px; margin-bottom: 15px;">🎨</div>
+            <h3>Мои увлечения</h3>
+            <p>Фильмы, музыка, хобби.</p>
+            <button>Выбрать тест</button>
+        </div>
+        <div class="card" onclick="location.href='/Tests?category=totem'">
+            <div style="font-size: 48px; margin-bottom: 15px;">🦊</div>
+            <h3>Мой тотем</h3>
+            <p>Персонаж или знаменитость, похожий на тебя.</p>
+            <button>Выбрать тест</button>
+        </div>
+        <div class="card" onclick="location.href='/Profile'">
+            <div style="font-size: 48px; margin-bottom: 15px;">📊</div>
+            <h3>Собрать мой профиль</h3>
+            <p>На основе пройденных тестов — твой полный портрет.</p>
+            <button>Открыть профиль</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('startResearchBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const categoriesBlock = document.getElementById('categories');
+            if (categoriesBlock) {
+                categoriesBlock.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    </script>
+}
