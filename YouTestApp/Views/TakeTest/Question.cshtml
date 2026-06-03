@@ -1,0 +1,16 @@
+﻿@model YouTestApp.Models.Question
+
+<h2>Вопрос</h2>
+<p style="font-size:20px">@Model.Text</p>
+
+<form method="post" action="/TakeTest/Answer">
+    @foreach (var answer in Model.Answers)
+    {
+        <div style="margin:10px 0">
+            <input type="radio" name="answerId" value="@answer.Id" required />
+            <span>@answer.Text</span>
+            <input type="hidden" name="points" value="@answer.Points" />
+        </div>
+    }
+    <button type="submit" class="btn btn-primary">Далее</button>
+</form>
