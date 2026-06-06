@@ -38,7 +38,8 @@ namespace YouTestApp.Controllers
                 "style" => "Стиль и образ",
                 "people" => "Я и другие",
                 "hobby" => "Мои увлечения",
-                "totem" => "Мой тотем",
+                "totem" => "Твои сходства",
+                "place" => "Твоё место силы",
                 _ => "Тесты"
             };
         }

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 
 namespace YouTestApp.Models
@@ -16,5 +17,8 @@ namespace YouTestApp.Models
 
         // Это свойство и нужно для Answers
         public ICollection<Answer> Answers { get; set; } = new List<Answer>();
+
+        [NotMapped]
+        public string DisplayText => $"{Test?.Name} - {Text}";
     }
 }

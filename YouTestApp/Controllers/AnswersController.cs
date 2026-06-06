@@ -21,7 +21,7 @@ namespace YouTestApp.Controllers
         // GET: Answers
         public async Task<IActionResult> Index()
         {
-            var applicationDbContext = _context.Answers.Include(a => a.Question);
+            var applicationDbContext = _context.Answers.Include(a => a.Question).ThenInclude(q => q.Test);
             return View(await applicationDbContext.ToListAsync());
         }
 
@@ -35,6 +35,7 @@ namespace YouTestApp.Controllers
 
             var answer = await _context.Answers
                 .Include(a => a.Question)
+                .ThenInclude(q => q.Test)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (answer == null)
             {
@@ -47,25 +48,24 @@ namespace YouTestApp.Controllers
         // GET: Answers/Create
         public IActionResult Create()
         {
-            ViewData["QuestionId"] = new SelectList(_context.Questions, "Id", "Id");
+            // Загружаем вопросы вместе с их тестами
+            var questions = _context.Questions
+                .Include(q => q.Test)
+                .ToList();
+
+            // Создаём список для выпадающего меню: "Название теста - Текст вопроса"
+            ViewData["QuestionId"] = new SelectList(questions, "Id", "DisplayText");
             return View();
         }
 
         // POST: Answers/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Text,Points,QuestionId")] Answer answer)
         {
-            //if (ModelState.IsValid)
-            //{
-                _context.Add(answer);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            //}
-            //ViewData["QuestionId"] = new SelectList(_context.Questions, "Id", "Id", answer.QuestionId);
-            //return View(answer);
+            _context.Add(answer);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
         }
 
         // GET: Answers/Edit/5
@@ -81,13 +81,17 @@ namespace YouTestApp.Controllers
             {
                 return NotFound();
             }
-            ViewData["QuestionId"] = new SelectList(_context.Questions, "Id", "Id", answer.QuestionId);
+
+            // Загружаем вопросы вместе с их тестами
+            var questions = _context.Questions
+                .Include(q => q.Test)
+                .ToList();
+
+            ViewData["QuestionId"] = new SelectList(questions, "Id", "DisplayText", answer.QuestionId);
             return View(answer);
         }
 
         // POST: Answers/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Text,Points,QuestionId")] Answer answer)
@@ -97,28 +101,23 @@ namespace YouTestApp.Controllers
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            try
             {
-                try
-                {
-                    _context.Update(answer);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!AnswerExists(answer.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
+                _context.Update(answer);
+                await _context.SaveChangesAsync();
             }
-            ViewData["QuestionId"] = new SelectList(_context.Questions, "Id", "Id", answer.QuestionId);
-            return View(answer);
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!AnswerExists(answer.Id))
+                {
+                    return NotFound();
+                }
+                else
+                {
+                    throw;
+                }
+            }
+            return RedirectToAction(nameof(Index));
         }
 
         // GET: Answers/Delete/5
@@ -131,6 +130,7 @@ namespace YouTestApp.Controllers
 
             var answer = await _context.Answers
                 .Include(a => a.Question)
+                .ThenInclude(q => q.Test)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (answer == null)
             {
