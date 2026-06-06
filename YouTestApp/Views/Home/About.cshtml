@@ -2,5 +2,182 @@
     ViewData["Title"] = "О проекте";
 }
 
-<h1>О проекте</h1>
-<p style="font-size: 24px; color: #d9534f;">НАДО ДОБАВИТЬ</p>
+<style>
+    .about-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .about-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .about-header h1 {
+        font-size: 42px;
+        color: #e8a0b4;
+        margin-bottom: 15px;
+    }
+
+    .about-header p {
+        font-size: 18px;
+        color: #888;
+    }
+
+    .about-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .about-card h2 {
+        color: #e8a0b4;
+        font-size: 24px;
+        margin-bottom: 20px;
+        border-left: 4px solid #e8a0b4;
+        padding-left: 15px;
+    }
+
+    .about-card p {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #4a4a4a;
+        margin-bottom: 15px;
+    }
+
+    .about-card ul {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .about-card li {
+        padding: 8px 0;
+        padding-left: 25px;
+        position: relative;
+        color: #4a4a4a;
+    }
+
+    .about-card li::before {
+        content: "❤️";
+        position: absolute;
+        left: 0;
+        color: #e8a0b4;
+    }
+
+    .warning-box {
+        background: #fff5f7;
+        border-left: 4px solid #e8a0b4;
+        padding: 20px;
+        border-radius: 15px;
+        margin-top: 30px;
+    }
+
+    .warning-box p {
+        margin: 0;
+        color: #d48a9e;
+        font-weight: 500;
+    }
+
+    .back-button {
+        display: inline-block;
+        background: #e8a0b4;
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 14px;
+        text-decoration: none;
+        margin-bottom: 30px;
+        transition: background 0.2s;
+    }
+
+    .back-button:hover {
+        background: #d48a9e;
+        color: white;
+    }
+
+    .authors {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    .author {
+        background: #fef7f0;
+        padding: 15px 25px;
+        border-radius: 15px;
+        text-align: center;
+    }
+
+    .author-name {
+        font-weight: bold;
+        color: #e8a0b4;
+        font-size: 18px;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #e8a0b4;
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="about-container">
+    <a href="/" class="back-link">← На главную</a>
+
+    <div class="about-header">
+        <h1>О проекте YouTest</h1>
+        <p>Интерактивная платформа для самопознания</p>
+    </div>
+
+    <div class="about-card">
+        <h2>Кто мы</h2>
+        <p>Мы — студентки первого курса образовательной программы <strong>«Разработка информационных систем для бизнеса»</strong> НИУ ВШЭ — Пермь, группа <strong>РИС-25-4</strong>.</p>
+        <div class="authors">
+            <div class="author" style="background: #fff0f5;">
+                <div class="author-name" style="color: #e8a0b4;">Дароватовская</div>
+            </div>
+            <div class="author" style="background: #fff0f5;">
+                <div class="author-name" style="color: #e8a0b4;">Килина</div>
+            </div>
+            <div class="author" style="background: #fff0f5;">
+                <div class="author-name" style="color: #e8a0b4;">Провалинская</div>
+            </div>
+        </div>
+        <p style="margin-top: 20px;">Этот проект создан в рамках курсовой работы с целью закрепить практические навыки веб-разработки и познакомить вас с увлекательным миром психологических и развлекательных тестов.</p>
+    </div>
+
+    <div class="about-card">
+        <h2>Что мы сделали</h2>
+        <ul>
+            <li>Создали сайт, где можно честно и без скуки узнать что-то новое о себе</li>
+            <li>Выбрали тесты, которые откликаются и нам, и, надеемся, вам</li>
+            <li>Никакой сложной регистрации — всё просто и понятно</li>
+            <li>Постарались, чтобы интерфейс был понятным и приятным глазу</li>
+        </ul>
+    </div>
+
+    <div class="about-card">
+        <h2>Наши технологии</h2>
+        <p>Сайт написан на <strong>C#</strong> с использованием фреймворка <strong>ASP.NET Core MVC</strong>. Для хранения данных используется <strong>SQLite</strong>. Фронтенд выполнен на <strong>HTML, CSS и JavaScript</strong> с элементами адаптивного дизайна.</p>
+    </div>
+
+    <div class="warning-box">
+        <p>✨ Важно: Все представленные тесты носят развлекательный и ознакомительный характер. Результаты не являются медицинским или профессиональным психологическим заключением и не влияют на вашу реальную самооценку. Будьте бережны к себе и относитесь к результатам с улыбкой! ✨</p>
+    </div>
+
+    <div class="about-card" style="text-align: center; background: #fef7f0; margin-top: 40px;">
+        <p style="margin-bottom: 0;">© 2026 YouTest — Сделано с ❤️ студентками НИУ ВШЭ — Пермь</p>
+    </div>
+</div>
