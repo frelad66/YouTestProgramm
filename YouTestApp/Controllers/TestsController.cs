@@ -18,10 +18,29 @@ namespace YouTestApp.Controllers
             _context = context;
         }
 
-        // GET: Tests
-        public async Task<IActionResult> Index()
+        // GET: Tests?category=inner
+        public async Task<IActionResult> Index(string category)
         {
-            return View(await _context.Tests.ToListAsync());
+            ViewBag.CategoryName = GetCategoryName(category);
+
+            var tests = await _context.Tests
+                .Where(t => t.Category == category)
+                .ToListAsync();
+
+            return View(tests);
+        }
+
+        private string GetCategoryName(string category)
+        {
+            return category switch
+            {
+                "inner" => "Мой внутренний мир",
+                "style" => "Стиль и образ",
+                "people" => "Я и другие",
+                "hobby" => "Мои увлечения",
+                "totem" => "Мой тотем",
+                _ => "Тесты"
+            };
         }
 
         // GET: Tests/Details/5
@@ -49,8 +68,6 @@ namespace YouTestApp.Controllers
         }
 
         // POST: Tests/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Name,Description,Category")] Test test)
@@ -81,8 +98,6 @@ namespace YouTestApp.Controllers
         }
 
         // POST: Tests/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Description,Category")] Test test)
