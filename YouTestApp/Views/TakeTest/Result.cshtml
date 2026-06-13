@@ -1,3 +1,101 @@
-﻿<h2>Результат</h2>
-<p>Вы набрали <strong>@ViewBag.Score</strong> баллов в тесте «@ViewBag.TestName»</p>
-<a href="/TakeTest" class="btn btn-primary">Пройти другой тест</a>
+﻿@{
+    ViewData["Title"] = "Результат теста";
+}
+
+<style>
+    .result-container {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .result-card {
+        background: white;
+        border-radius: 30px;
+        padding: 40px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .result-icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+    }
+
+    .result-title {
+        font-size: 32px;
+        font-weight: bold;
+        color: #e8a0b4;
+        margin-bottom: 10px;
+    }
+
+    .result-test-name {
+        font-size: 18px;
+        color: #999;
+        margin-bottom: 30px;
+    }
+
+    .result-description {
+        font-size: 18px;
+        line-height: 1.6;
+        color: #555;
+        margin-bottom: 30px;
+        text-align: left;
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .recommendations {
+        background: #fce4ec;
+        padding: 20px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+        text-align: left;
+    }
+
+        .recommendations h3 {
+            color: #e8a0b4;
+            margin-bottom: 10px;
+        }
+
+    .btn-secondary {
+        background: #f0f0f0;
+        color: #666;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 40px;
+        text-decoration: none;
+        font-size: 16px;
+        cursor: pointer;
+        display: inline-block;
+    }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+</style>
+
+<div class="result-container">
+    <div class="result-card">
+        <div class="result-icon">@ViewBag.Icon</div>
+        <div class="result-title">@ViewBag.ResultTitle</div>
+        <div class="result-test-name">в тесте «@ViewBag.TestName»</div>
+
+        <div class="result-description">
+            @ViewBag.ResultDescription
+        </div>
+
+        @if (!string.IsNullOrEmpty(ViewBag.Recommendations))
+        {
+            <div class="recommendations">
+                <h3>✨ Рекомендации</h3>
+                <p>@ViewBag.Recommendations</p>
+            </div>
+        }
+
+        <div style="margin-top: 20px;">
+            <a href="/" class="btn-secondary">🔄 Пройти другой тест</a>
+        </div>
+    </div>
+</div>

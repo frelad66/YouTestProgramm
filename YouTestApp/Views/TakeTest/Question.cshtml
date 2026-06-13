@@ -1,16 +1,193 @@
 ﻿@model YouTestApp.Models.Question
+@{
+    var currentIndex = ViewBag.CurrentIndex ?? 0;
+    var totalQuestions = ViewBag.TotalQuestions ?? 1;
+    var progressPercent = (currentIndex + 1) * 100 / totalQuestions;
+}
 
-<h2>Вопрос</h2>
-<p style="font-size:20px">@Model.Text</p>
-
-<form method="post" action="/TakeTest/Answer">
-    @foreach (var answer in Model.Answers)
-    {
-        <div style="margin:10px 0">
-            <input type="radio" name="answerId" value="@answer.Id" required />
-            <span>@answer.Text</span>
-            <input type="hidden" name="points" value="@answer.Points" />
-        </div>
+<style>
+    .test-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
     }
-    <button type="submit" class="btn btn-primary">Далее</button>
-</form>
+
+    .progress-section {
+        margin-bottom: 30px;
+    }
+
+    .progress-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: #888;
+    }
+
+    .progress-bar-container {
+        background-color: #f0f0f0;
+        border-radius: 10px;
+        height: 10px;
+        overflow: hidden;
+    }
+
+    .progress-bar-fill {
+        background: linear-gradient(90deg, #e8a0b4, #d48a9e);
+        height: 100%;
+        border-radius: 10px;
+        transition: width 0.3s ease;
+    }
+
+    .question-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    .question-text {
+        font-size: 24px;
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 30px;
+        line-height: 1.4;
+    }
+
+    .options-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .option-item {
+        margin-bottom: 15px;
+        padding: 12px 20px;
+        background: #f9f9f9;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: 1px solid #eee;
+    }
+
+        .option-item:hover {
+            background: #fce4ec;
+            border-color: #e8a0b4;
+        }
+
+        .option-item.selected {
+            background: #e8a0b4;
+            border-color: #e8a0b4;
+        }
+
+            .option-item.selected .option-text {
+                color: white;
+            }
+
+    .option-radio {
+        display: none;
+    }
+
+    .option-text {
+        font-size: 16px;
+        color: #555;
+        display: block;
+        cursor: pointer;
+    }
+
+    .next-btn {
+        background: #e8a0b4;
+        color: white;
+        border: none;
+        padding: 14px 40px;
+        font-size: 18px;
+        border-radius: 40px;
+        cursor: pointer;
+        transition: background 0.2s;
+        display: inline-block;
+        text-align: center;
+    }
+
+        .next-btn:hover {
+            background: #d48a9e;
+        }
+
+        .next-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+    .button-container {
+        text-align: center;
+        margin-top: 30px;
+    }
+</style>
+
+<div class="test-container">
+    <div class="progress-section">
+        <div class="progress-info">
+            <span>Шаг @(currentIndex + 1) из @totalQuestions</span>
+            <span>@progressPercent%</span>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" style="width: @progressPercent%;"></div>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-text">
+            @Model.Text
+        </div>
+
+        <form id="answerForm" method="post" action="/TakeTest/Answer">
+            <ul class="options-list">
+                @foreach (var answer in Model.Answers)
+                {
+                    <li class="option-item" data-answer-id="@answer.Id" data-points="@answer.Points">
+                        <input type="radio" name="answerId" value="@answer.Id" id="answer_@answer.Id" class="option-radio" />
+                        <label for="answer_@answer.Id" class="option-text">@answer.Text</label>
+                        <input type="hidden" name="points" value="@answer.Points" />
+                    </li>
+                }
+            </ul>
+            <input type="hidden" name="answerId" id="selectedAnswerId" />
+            <div class="button-container">
+                <button type="submit" class="next-btn" id="nextBtn" disabled>Далее</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const optionItems = document.querySelectorAll('.option-item');
+        const nextBtn = document.getElementById('nextBtn');
+        const selectedAnswerIdInput = document.getElementById('selectedAnswerId');
+
+        optionItems.forEach(item => {
+            item.addEventListener('click', function() {
+                optionItems.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                const answerId = this.getAttribute('data-answer-id');
+                selectedAnswerIdInput.value = answerId;
+                nextBtn.disabled = false;
+            });
+        });
+
+        document.getElementById('answerForm').addEventListener('submit', function(e) {
+            if (nextBtn.disabled) {
+                e.preventDefault();
+                return false;
+            }
+            const selected = document.querySelector('.option-item.selected');
+            if (selected) {
+                const points = selected.getAttribute('data-points');
+                const pointsInput = document.createElement('input');
+                pointsInput.type = 'hidden';
+                pointsInput.name = 'points';
+                pointsInput.value = points;
+                this.appendChild(pointsInput);
+            }
+        });
+    </script>
+}

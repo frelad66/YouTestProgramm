@@ -40,6 +40,8 @@ namespace YouTestApp.Controllers
 
             var questionIds = questions.Select(q => q.Id).ToList();
             HttpContext.Session.Set("QuestionIds", System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(questionIds));
+            // Инициализируем пустой список баллов
+            HttpContext.Session.Set("ScoresList", System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new List<int>()));
 
             return RedirectToAction("Question");
         }
@@ -68,16 +70,34 @@ namespace YouTestApp.Controllers
 
             if (question == null) return NotFound();
 
+            // 👇 ЭТИ ДВЕ СТРОКИ ДОЛЖНЫ БЫТЬ
+            ViewBag.CurrentIndex = currentIndex;
+            ViewBag.TotalQuestions = questionIds.Count;
+
             return View(question);
         }
 
         // Обработка ответа
         [HttpPost]
-        public async Task<IActionResult> Answer(int answerId, int points)
+        public async Task<IActionResult> Answer(int answerId)
         {
-            var currentScore = HttpContext.Session.GetInt32("TotalScore") ?? 0;
-            currentScore += points;
-            HttpContext.Session.SetInt32("TotalScore", currentScore);
+            // Получаем ответ из базы, чтобы узнать его баллы
+            var answer = await _context.Answers.FindAsync(answerId);
+            if (answer == null) return NotFound();
+
+            // Получаем текущий список баллов из сессии
+            var scoresJson = HttpContext.Session.Get("ScoresList");
+            List<int> scores = new List<int>();
+            if (scoresJson != null)
+            {
+                scores = System.Text.Json.JsonSerializer.Deserialize<List<int>>(scoresJson);
+            }
+
+            // Добавляем балл за текущий ответ
+            scores.Add(answer.Points);
+
+            // Сохраняем обратно в сессию
+            HttpContext.Session.Set("ScoresList", System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(scores));
 
             var currentIndex = HttpContext.Session.GetInt32("CurrentQuestion") ?? 0;
             currentIndex++;
@@ -89,12 +109,45 @@ namespace YouTestApp.Controllers
         // Показать результат
         public async Task<IActionResult> Result()
         {
-            var totalScore = HttpContext.Session.GetInt32("TotalScore") ?? 0;
             var testId = HttpContext.Session.GetInt32("TestId");
-
             var test = await _context.Tests.FindAsync(testId);
 
-            ViewBag.Score = totalScore;
+            // Получаем список баллов пользователя из сессии
+            var scoresJson = HttpContext.Session.Get("ScoresList");
+            List<int> scores = new List<int>();
+            if (scoresJson != null)
+            {
+                scores = System.Text.Json.JsonSerializer.Deserialize<List<int>>(scoresJson);
+            }
+
+            // Находим балл, который встречается чаще всего (преобладающий)
+            int dominantScore = scores
+                .GroupBy(s => s)
+                .OrderByDescending(g => g.Count())
+                .Select(g => g.Key)
+                .FirstOrDefault();
+
+            // Ищем правило в базе данных для этого балла
+            var rule = await _context.ResultRules
+                .Where(r => r.TestId == testId && dominantScore >= r.MinScore && dominantScore <= r.MaxScore)
+                .FirstOrDefaultAsync();
+
+            if (rule == null)
+            {
+                // Если правило не найдено — стандартный ответ
+                ViewBag.ResultTitle = "Ваш результат";
+                ViewBag.ResultDescription = $"Преобладающий балл: {dominantScore}";
+                ViewBag.Recommendations = "Добавьте правила для этого теста в админ-панели ResultRules.";
+                ViewBag.Icon = "📊";
+            }
+            else
+            {
+                ViewBag.ResultTitle = rule.Title;
+                ViewBag.ResultDescription = rule.Description;
+                ViewBag.Recommendations = rule.Recommendations;
+                ViewBag.Icon = rule.Icon;
+            }
+
             ViewBag.TestName = test?.Name;
 
             // Очищаем сессию
