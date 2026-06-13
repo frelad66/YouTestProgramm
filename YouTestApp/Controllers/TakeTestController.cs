@@ -150,8 +150,44 @@ namespace YouTestApp.Controllers
 
             ViewBag.TestName = test?.Name;
 
+            // ========== СОХРАНЯЕМ РЕЗУЛЬТАТ В БАЗУ ==========
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+            {
+                // Если нет UserId, пробуем найти пользователя по Email
+                var userEmail = HttpContext.Session.GetString("UserEmail");
+                if (!string.IsNullOrEmpty(userEmail))
+                {
+                    var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == userEmail);
+                    if (user != null)
+                    {
+                        userId = user.Id;
+                    }
+                }
+            }
+
+            if (userId != null)
+            {
+                var userResult = new UserResult
+                {
+                    UserId = userId.Value,
+                    TestId = testId.Value,
+                    ResultTitle = rule?.Title ?? "Неопределён",
+                    ResultDescription = rule?.Description ?? "",
+                    ResultRecommendations = rule?.Recommendations ?? "",
+                    Category = test?.Category ?? "other",
+                    CompletedAt = DateTime.Now
+                };
+                _context.UserResults.Add(userResult);
+                await _context.SaveChangesAsync();
+                System.Diagnostics.Debug.WriteLine($"Сохранён результат: {userResult.ResultTitle} для теста {test?.Name}");
+            }
+
             // Очищаем сессию
-            HttpContext.Session.Clear();
+            HttpContext.Session.Remove("TestId");
+            HttpContext.Session.Remove("CurrentQuestion");
+            HttpContext.Session.Remove("QuestionIds");
+            HttpContext.Session.Remove("ScoresList");
 
             return View();
         }

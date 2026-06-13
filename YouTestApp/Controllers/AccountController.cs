@@ -77,18 +77,21 @@ namespace YouTestApp.Controllers
                 return View();
             }
 
+            // ПРОВЕРКА: выводим Id пользователя
+            System.Diagnostics.Debug.WriteLine($"Id пользователя: {user.Id}");
+
             // Сохраняем в сессию
             HttpContext.Session.SetString("UserId", user.Id.ToString());
             HttpContext.Session.SetString("UserEmail", user.Email);
 
-            // Перенаправляем на страницу, откуда пришли, или на главную
-            var returnUrl = HttpContext.Session.GetString("ReturnUrl");
-            if (!string.IsNullOrEmpty(returnUrl))
+            // ПРОВЕРКА: выводим все ключи сессии
+            System.Diagnostics.Debug.WriteLine("=== ВСЕ КЛЮЧИ СЕССИИ ===");
+            foreach (var key in HttpContext.Session.Keys)
             {
-                HttpContext.Session.Remove("ReturnUrl");
-                return Redirect(returnUrl);
+                System.Diagnostics.Debug.WriteLine($"{key} = {HttpContext.Session.GetString(key)}");
             }
 
+            // Перенаправляем на главную
             return RedirectToAction("Index", "Home");
         }
 

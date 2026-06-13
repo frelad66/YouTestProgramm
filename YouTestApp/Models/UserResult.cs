@@ -7,12 +7,13 @@ namespace YouTestApp.Models
         public int Id { get; set; }
         public int UserId { get; set; }
         public int TestId { get; set; }
-        public string ResultTitle { get; set; } // Например: "Сангвиник", "Лиса"
-        public string Category { get; set; } // inner, style, people, hobby, totem, place
-        public DateTime CompletedAt { get; set; } = DateTime.Now;
+        public string ResultTitle { get; set; }
+        public string Category { get; set; }
+        public DateTime CompletedAt { get; set; }
 
-        // Навигационные свойства
         public User User { get; set; }
         public Test Test { get; set; }
+        public string ResultDescription { get; set; }
+        public string ResultRecommendations { get; set; }
     }
 }

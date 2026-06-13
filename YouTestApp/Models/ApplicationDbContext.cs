@@ -13,5 +13,6 @@ namespace YouTestApp.Models
         public DbSet<Answer> Answers { get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<ResultRule> ResultRules { get; set; }
+        public DbSet<UserResult> UserResults { get; set; }
     }
 }

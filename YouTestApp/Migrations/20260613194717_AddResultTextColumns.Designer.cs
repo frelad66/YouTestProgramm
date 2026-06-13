@@ -11,8 +11,8 @@ using YouTestApp.Models;
 namespace YouTestApp.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260613121910_AddUserResults")]
-    partial class AddUserResults
+    [Migration("20260613194717_AddResultTextColumns")]
+    partial class AddResultTextColumns
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -157,6 +157,14 @@ namespace YouTestApp.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("CompletedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ResultDescription")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ResultRecommendations")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("ResultTitle")

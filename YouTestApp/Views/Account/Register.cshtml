@@ -4,29 +4,126 @@
     ViewData["Title"] = "Регистрация";
 }
 
-<h2>Регистрация</h2>
+<style>
+    .register-container {
+        max-width: 450px;
+        margin: 60px auto;
+        padding: 40px;
+        background: white;
+        border-radius: 30px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        text-align: center;
+    }
 
-@if (!string.IsNullOrEmpty(ViewBag.Error))
-{
-    <div style="color: red; margin-bottom: 15px;">@ViewBag.Error</div>
-}
+        .register-container h2 {
+            font-size: 32px;
+            color: #e8a0b4;
+            margin-bottom: 10px;
+        }
 
-<form method="post" action="/Account/Register">
-    <div class="form-group">
-        <label>Email</label>
-        <input type="email" name="Email" class="form-control" required />
-    </div>
-    <div class="form-group">
-        <label>Пароль</label>
-        <input type="password" name="Password" class="form-control" required />
-    </div>
-    <div class="form-group">
-        <label>Подтверждение пароля</label>
-        <input type="password" name="confirmPassword" class="form-control" required />
-    </div>
-    <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
-</form>
+        .register-container .subtitle {
+            color: #999;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
 
-<p style="margin-top: 15px;">
-    Уже есть аккаунт? <a href="/Account/Login">Войти</a>
-</p>
+    .form-group {
+        margin-bottom: 20px;
+        text-align: left;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #4a4a4a;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+            .form-group input:focus {
+                border-color: #e8a0b4;
+                box-shadow: 0 0 0 3px rgba(232, 160, 180, 0.2);
+            }
+
+    .btn-register {
+        width: 100%;
+        background: linear-gradient(135deg, #e8a0b4, #d48a9e);
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 40px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(232, 160, 180, 0.4);
+        }
+
+    .login-link {
+        margin-top: 25px;
+        font-size: 14px;
+        color: #666;
+    }
+
+        .login-link a {
+            color: #e8a0b4;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+            .login-link a:hover {
+                text-decoration: underline;
+            }
+
+    .error-message {
+        background: #ffe0e0;
+        color: #d9534f;
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+</style>
+
+<div class="register-container">
+    <h2>✨ Создать аккаунт</h2>
+    <div class="subtitle">Заполните поля для регистрации</div>
+
+    @if (!string.IsNullOrEmpty(ViewBag.Error))
+    {
+        <div class="error-message">@ViewBag.Error</div>
+    }
+
+    <form method="post" action="/Account/Register">
+        <div class="form-group">
+            <label>📧 Email</label>
+            <input type="email" name="Email" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>🔒 Пароль</label>
+            <input type="password" name="Password" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>🔒 Подтверждение пароля</label>
+            <input type="password" name="confirmPassword" class="form-control" required />
+        </div>
+        <button type="submit" class="btn-register">Зарегистрироваться</button>
+    </form>
+
+    <div class="login-link">
+        Уже есть аккаунт? <a href="/Account/Login">Войти</a>
+    </div>
+</div>
