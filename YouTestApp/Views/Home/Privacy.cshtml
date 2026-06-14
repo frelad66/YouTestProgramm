@@ -1,6 +1,83 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Политика конфиденциальности";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<style>
+    .privacy-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px;
+        background: white;
+        border-radius: 30px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+        .privacy-container h1 {
+            color: #e8a0b4;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .privacy-container h2 {
+            color: #d48a9e;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .privacy-container p {
+            color: #4a4a4a;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .privacy-container ul {
+            margin: 10px 0 20px 20px;
+            color: #4a4a4a;
+            line-height: 1.6;
+        }
+
+        .privacy-container hr {
+            margin: 30px 0;
+            border: none;
+            border-top: 1px solid #f0e6e9;
+        }
+</style>
+
+<div class="privacy-container">
+    <h1>🔒 Политика конфиденциальности</h1>
+
+    <p><strong>YouTest</strong> уважает вашу конфиденциальность и обязуется защищать ваши персональные данные. Настоящая политика объясняет, какую информацию мы собираем и как её используем.</p>
+
+    <h2>📌 Какие данные мы собираем</h2>
+    <p>При регистрации на сайте вы предоставляете:</p>
+    <ul>
+        <li><strong>Email</strong> — для входа в аккаунт и связи с вами</li>
+        <li><strong>Пароль</strong> — хранится в зашифрованном виде</li>
+        <li><strong>Результаты тестов</strong> — для формирования вашего профиля личности</li>
+    </ul>
+
+    <h2>🔐 Как мы используем ваши данные</h2>
+    <ul>
+        <li>Для авторизации на сайте</li>
+        <li>Для сохранения результатов пройденных тестов</li>
+        <li>Для формирования персонализированных рекомендаций</li>
+        <li>Для улучшения работы платформы</li>
+    </ul>
+
+    <h2>📂 Хранение данных</h2>
+    <p>Все данные хранятся в защищённой базе данных и не передаются третьим лицам. Вы можете в любой момент удалить свой аккаунт, обратившись в поддержку.</p>
+
+    <h2>🍪 Файлы cookie</h2>
+    <p>Сайт использует файлы cookie для поддержки сессий пользователей (чтобы вы оставались в системе). Мы не используем сторонние трекеры и рекламные cookie.</p>
+
+    <h2>📧 Контакты</h2>
+    <p>Если у вас есть вопросы о политике конфиденциальности, вы можете связаться с нами:</p>
+    <ul>
+        <li>Email: <strong>youtesthelp@mail.ru</strong></li>
+    </ul>
+
+    <hr>
+
+    <p style="font-size: 14px; color: #999; text-align: center;">Дата последнего обновления: @DateTime.Now.ToString("dd.MM.yyyy")</p>
+</div>

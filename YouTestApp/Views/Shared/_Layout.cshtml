@@ -86,5 +86,42 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
     <!-- Отладка: UserId = @Context.Session.GetString("UserId"), Email = @Context.Session.GetString("UserEmail") -->
+    <script>
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F1' || e.keyCode === 112) {
+                e.preventDefault();
+
+                let path = window.location.pathname;
+                let helpMessage = "";
+
+                if (path === "/" || path === "/Home/Index") {
+                    helpMessage = "🏠 ГЛАВНАЯ СТРАНИЦА\n\nЗдесь вы можете:\n• Выбрать категорию тестов\n• Начать исследование\n• Узнать идею проекта";
+                }
+                else if (path === "/TakeTest") {
+                    helpMessage = "📋 СПИСОК ТЕСТОВ\n\nВыберите интересующий тест и нажмите «Пройти». Вопросы будут появляться по одному.";
+                }
+                else if (path.includes("/TakeTest/Start")) {
+                    helpMessage = "❓ ПРОХОЖДЕНИЕ ТЕСТА\n\n• Читайте вопрос\n• Выбирайте вариант ответа\n• Нажимайте «Далее»\n• В конце вы увидите результат";
+                }
+                else if (path === "/Profile") {
+                    helpMessage = "👤 МОЙ ПРОФИЛЬ\n\nЗдесь собраны:\n• Все пройденные тесты\n• Прогресс по категориям\n• Рекомендации для вас";
+                }
+                else if (path === "/Account/Login") {
+                    helpMessage = "🔐 ВХОД В АККАУНТ\n\nВведите email и пароль, чтобы войти. Если нет аккаунта — зарегистрируйтесь.";
+                }
+                else if (path === "/Account/Register") {
+                    helpMessage = "📝 РЕГИСТРАЦИЯ\n\nСоздайте аккаунт, чтобы результаты тестов сохранялись в вашем профиле.";
+                }
+                else if (path === "/Home/About") {
+                    helpMessage = "ℹ️ О ПРОЕКТЕ\n\nИнформация о платформе YouTest и её разработчиках.";
+                }
+                else {
+                    helpMessage = "📖 СПРАВКА\n\nДля получения подробной информации нажмите на кнопку «Помощь» в меню и скачайте руководство пользователя.\n\nПо вопросам: youtesthelp@mail.ru";
+                }
+
+                alert("🆘 КОНТЕКСТНАЯ СПРАВКА\n\n" + helpMessage);
+            }
+        });
+    </script>
 </body>
 </html>

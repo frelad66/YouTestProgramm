@@ -2,5 +2,88 @@
     ViewData["Title"] = "Помощь";
 }
 
-<h1>Помощь</h1>
-<p style="font-size: 24px; color: #d9534f;">НАДО ДОБАВИТЬ</p>
+<style>
+    .help-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px;
+        text-align: center;
+    }
+
+        .help-container h1 {
+            color: #e8a0b4;
+            margin-bottom: 20px;
+        }
+
+    .help-description {
+        text-align: left;
+        background: #fef7f0;
+        padding: 25px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+    }
+
+        .help-description p {
+            margin: 10px 0;
+            line-height: 1.6;
+            color: #4a4a4a;
+        }
+
+        .help-description ul {
+            margin: 10px 0 10px 20px;
+            color: #4a4a4a;
+        }
+
+    .btn-help {
+        display: inline-block;
+        background: #e8a0b4;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        text-decoration: none;
+        margin: 10px;
+        transition: background 0.2s;
+    }
+
+        .btn-help:hover {
+            background: #d48a9e;
+        }
+
+    .email-info {
+        margin-top: 30px;
+        padding: 15px;
+        background: #fff5f7;
+        border-radius: 15px;
+        color: #666;
+    }
+</style>
+
+<div class="help-container">
+    <h1>📖 Справочная система YouTest</h1>
+
+    <div class="help-description">
+        <p>Руководство пользователя содержит следующую информацию:</p>
+        <ul>
+            <li>Введение и назначение программы</li>
+            <li>Условия использования</li>
+            <li>Пошаговая инструкция по запуску сайта</li>
+            <li>Описание всех разделов и функций</li>
+            <li>Возможные ошибки и способы их устранения</li>
+            <li>Ключевые слова для поиска</li>
+        </ul>
+        <p>Для получения подробной информации скачайте полное руководство пользователя.</p>
+    </div>
+
+    <a href="/Руководство_пользователя_YouTest.pdf" class="btn-help" download>📥 Скачать руководство пользователя (PDF)</a>
+
+    <div class="email-info">
+        📧 По всем вопросам вы можете обратиться на почту: <strong>youtesthelp@mail.ru</strong>
+    </div>
+
+    <div class="email-info" style="margin-top: 15px; background: #f0e6e9;">
+        💡 <strong>Совет:</strong> Нажмите клавишу <strong>F1</strong> на любой странице сайта — появится краткая подсказка.
+    </div>
+</div>
