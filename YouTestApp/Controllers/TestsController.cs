@@ -18,7 +18,7 @@ namespace YouTestApp.Controllers
             _context = context;
         }
 
-        // GET: Tests?category=inner
+        // category=inner
         public async Task<IActionResult> Index(string category)
         {
             ViewBag.CategoryName = GetCategoryName(category);
@@ -44,7 +44,7 @@ namespace YouTestApp.Controllers
             };
         }
 
-        // GET: Tests/Details/5
+        // Tests/Details
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -62,13 +62,13 @@ namespace YouTestApp.Controllers
             return View(test);
         }
 
-        // GET: Tests/Create
+        // Tests/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: Tests/Create
+        // Tests/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Name,Description,Category")] Test test)
@@ -82,7 +82,7 @@ namespace YouTestApp.Controllers
             return View(test);
         }
 
-        // GET: Tests/Edit/5
+        // Tests/Edit
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -98,7 +98,7 @@ namespace YouTestApp.Controllers
             return View(test);
         }
 
-        // POST: Tests/Edit/5
+        // Tests/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Description,Category")] Test test)
@@ -131,7 +131,7 @@ namespace YouTestApp.Controllers
             return View(test);
         }
 
-        // GET: Tests/Delete/5
+        // Tests/Delete
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -149,7 +149,7 @@ namespace YouTestApp.Controllers
             return View(test);
         }
 
-        // POST: Tests/Delete/5
+        // Tests/Delete
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

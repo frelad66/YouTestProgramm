@@ -18,13 +18,13 @@ namespace YouTestApp.Controllers
             _context = context;
         }
 
-        // GET: TestsAdmin
+        // TestsAdmin
         public async Task<IActionResult> Index()
         {
             return View(await _context.Tests.ToListAsync());
         }
 
-        // GET: TestsAdmin/Details/5
+        // TestsAdmin/Details/
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -42,15 +42,12 @@ namespace YouTestApp.Controllers
             return View(test);
         }
 
-        // GET: TestsAdmin/Create
+        // TestsAdmin/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: TestsAdmin/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Name,Description,Category")] Test test)
@@ -64,7 +61,7 @@ namespace YouTestApp.Controllers
             return View(test);
         }
 
-        // GET: TestsAdmin/Edit/5
+        // TestsAdmin/Edit
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -80,9 +77,6 @@ namespace YouTestApp.Controllers
             return View(test);
         }
 
-        // POST: TestsAdmin/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Description,Category")] Test test)
@@ -115,7 +109,7 @@ namespace YouTestApp.Controllers
             return View(test);
         }
 
-        // GET: TestsAdmin/Delete/5
+        // TestsAdmin/Delete
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -133,7 +127,7 @@ namespace YouTestApp.Controllers
             return View(test);
         }
 
-        // POST: TestsAdmin/Delete/5
+        // TestsAdmin/Delete
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

@@ -26,7 +26,6 @@
             color: #666;
         }
 
-    /* Аватарка и статистика */
     .avatar-stats {
         display: flex;
         align-items: center;
@@ -71,7 +70,6 @@
         color: #999;
     }
 
-    /* Прогресс-бары */
     .progress-section {
         background: white;
         border-radius: 20px;
@@ -125,7 +123,6 @@
         text-align: right;
     }
 
-    /* Карточки результатов */
     .results-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -258,7 +255,6 @@
     }
     else
     {
-        <!-- АВАТАРКА И СТАТИСТИКА -->
         <div class="avatar-stats">
             <div class="avatar">
                 @{
@@ -279,7 +275,6 @@
             </div>
         </div>
 
-        <!-- ПРОГРЕСС-БАРЫ -->
         <div class="progress-section">
             <h2>📊 Прогресс по категориям</h2>
             <div class="progress-bars">
@@ -328,7 +323,6 @@
             </div>
         </div>
 
-        <!-- КАРТОЧКИ РЕЗУЛЬТАТОВ С ОПИСАНИЕМ И РЕКОМЕНДАЦИЯМИ -->
         <div class="results-grid">
             @foreach (var result in Model)
             {

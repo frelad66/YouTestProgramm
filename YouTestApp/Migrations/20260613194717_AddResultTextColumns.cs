@@ -5,13 +5,12 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace YouTestApp.Migrations
 {
-    /// <inheritdoc />
+    
     public partial class AddResultTextColumns : Migration
     {
-        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            // Только добавление новых колонок в существующую таблицу
+            
             migrationBuilder.AddColumn<string>(
                 name: "ResultDescription",
                 table: "UserResults",
@@ -25,7 +24,6 @@ namespace YouTestApp.Migrations
                 nullable: true);
         }
 
-        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(

@@ -4,7 +4,7 @@ using System.Globalization;
 using YouTestApp.Models;
 
 var builder = WebApplication.CreateBuilder(args);
-// Добавь ЭТИ строки для русского языка
+
 var supportedCultures = new[] { new CultureInfo("ru-RU") };
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
@@ -13,10 +13,8 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.SupportedUICultures = supportedCultures;
 });
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Регистрируем базу данных SQLite
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite("Data Source=youtest.db"));
 
@@ -37,11 +35,11 @@ var localizationOptions = new RequestLocalizationOptions()
     .AddSupportedUICultures("ru-RU");
 app.UseRequestLocalization(localizationOptions);
 
-// Configure the HTTP request pipeline.
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    
     app.UseHsts();
 }
 

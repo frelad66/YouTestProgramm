@@ -18,14 +18,14 @@ namespace YouTestApp.Controllers
             _context = context;
         }
 
-        // GET: Questions
+        // Questions
         public async Task<IActionResult> Index()
         {
             var applicationDbContext = _context.Questions.Include(q => q.Test);
             return View(await applicationDbContext.ToListAsync());
         }
 
-        // GET: Questions/Details/5
+        // Questions/Details
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -44,31 +44,25 @@ namespace YouTestApp.Controllers
             return View(question);
         }
 
-        // GET: Questions/Create
+        // Questions/Create
         public IActionResult Create()
         {
             ViewData["TestId"] = new SelectList(_context.Tests, "Id", "Name");
             return View();
         }
 
-        // POST: Questions/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // Questions/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Text,TestId")] Question question)
         {
-            //if (ModelState.IsValid)
-            //{
                 _context.Add(question);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
-            //}
-            //ViewData["TestId"] = new SelectList(_context.Tests, "Id", "Name", question.TestId);
-            //return View(question);
+           
         }
 
-        // GET: Questions/Edit/5
+        // Questions/Edit
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -85,9 +79,7 @@ namespace YouTestApp.Controllers
             return View(question);
         }
 
-        // POST: Questions/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // Questions/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Text,TestId")] Question question)
@@ -121,7 +113,7 @@ namespace YouTestApp.Controllers
             return View(question);
         }
 
-        // GET: Questions/Delete/5
+        // Questions/Delete
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -140,7 +132,7 @@ namespace YouTestApp.Controllers
             return View(question);
         }
 
-        // POST: Questions/Delete/5
+        // Questions/Delete
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

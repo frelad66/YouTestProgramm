@@ -18,14 +18,14 @@ namespace YouTestApp.Controllers
             _context = context;
         }
 
-        // GET: ResultRules
+        // ResultRules
         public async Task<IActionResult> Index()
         {
             var applicationDbContext = _context.ResultRules.Include(r => r.Test);
             return View(await applicationDbContext.ToListAsync());
         }
 
-        // GET: ResultRules/Details/5
+        // ResultRules/Details
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -44,16 +44,13 @@ namespace YouTestApp.Controllers
             return View(resultRule);
         }
 
-        // GET: ResultRules/Create
+        // ResultRules/Create
         public IActionResult Create()
         {
             ViewData["TestId"] = new SelectList(_context.Tests, "Id", "Name");
             return View();
         }
 
-        // POST: ResultRules/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,TestId,MinScore,MaxScore,Title,Description,Recommendations,Icon")] ResultRule resultRule)
@@ -63,7 +60,7 @@ namespace YouTestApp.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // GET: ResultRules/Edit/5
+        // ResultRules/Edit
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -80,9 +77,6 @@ namespace YouTestApp.Controllers
             return View(resultRule);
         }
 
-        // POST: ResultRules/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,TestId,MinScore,MaxScore,Title,Description,Recommendations,Icon")] ResultRule resultRule)
@@ -116,7 +110,7 @@ namespace YouTestApp.Controllers
             return View(resultRule);
         }
 
-        // GET: ResultRules/Delete/5
+        // ResultRules/Delete
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -135,7 +129,7 @@ namespace YouTestApp.Controllers
             return View(resultRule);
         }
 
-        // POST: ResultRules/Delete/5
+        // ResultRules/Delete
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

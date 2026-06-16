@@ -7,23 +7,23 @@ namespace YouTestApp.Models
         public int Id { get; set; }
 
         [Required]
-        public int TestId { get; set; } // К какому тесту относится
+        public int TestId { get; set; }
         public Test Test { get; set; }
 
         [Required]
-        public int MinScore { get; set; } // Минимальная сумма баллов
+        public int MinScore { get; set; }
 
         [Required]
-        public int MaxScore { get; set; } // Максимальная сумма баллов
+        public int MaxScore { get; set; }
 
         [Required]
-        public string Title { get; set; } // "Сангвиник", "Меланхолик"
+        public string Title { get; set; }
 
         [Required]
-        public string Description { get; set; } // Описание типа
+        public string Description { get; set; }
 
-        public string Recommendations { get; set; } // Рекомендации
+        public string Recommendations { get; set; } 
 
-        public string Icon { get; set; } // Иконка (🔥, 🌿, 🎭)
+        public string Icon { get; set; } 
     }
 }
