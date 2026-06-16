@@ -18,14 +18,14 @@ namespace YouTestApp.Controllers
             _context = context;
         }
 
-        // GET: Answers
+        // Answers
         public async Task<IActionResult> Index()
         {
             var applicationDbContext = _context.Answers.Include(a => a.Question).ThenInclude(q => q.Test);
             return View(await applicationDbContext.ToListAsync());
         }
 
-        // GET: Answers/Details/5
+        // Answers/Details
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -45,20 +45,18 @@ namespace YouTestApp.Controllers
             return View(answer);
         }
 
-        // GET: Answers/Create
+        // Answers/Create
         public IActionResult Create()
         {
-            // Загружаем вопросы вместе с их тестами
             var questions = _context.Questions
                 .Include(q => q.Test)
                 .ToList();
 
-            // Создаём список для выпадающего меню: "Название теста - Текст вопроса"
             ViewData["QuestionId"] = new SelectList(questions, "Id", "DisplayText");
             return View();
         }
 
-        // POST: Answers/Create
+        // Answers/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Text,Points,QuestionId")] Answer answer)
@@ -68,7 +66,7 @@ namespace YouTestApp.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // GET: Answers/Edit/5
+        // Answers/Edit/
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -82,7 +80,6 @@ namespace YouTestApp.Controllers
                 return NotFound();
             }
 
-            // Загружаем вопросы вместе с их тестами
             var questions = _context.Questions
                 .Include(q => q.Test)
                 .ToList();
@@ -91,7 +88,7 @@ namespace YouTestApp.Controllers
             return View(answer);
         }
 
-        // POST: Answers/Edit/5
+        // Answers/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Text,Points,QuestionId")] Answer answer)
@@ -120,7 +117,7 @@ namespace YouTestApp.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // GET: Answers/Delete/5
+        // Answers/Delete
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -140,7 +137,7 @@ namespace YouTestApp.Controllers
             return View(answer);
         }
 
-        // POST: Answers/Delete/5
+        // Answers/Delete
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

@@ -28,13 +28,11 @@ namespace YouTestApp.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
-            // Удаляем старые NULL-записи через прямой SQL
             var userId = user.Id;
             await _context.Database.ExecuteSqlRawAsync(
                 "DELETE FROM UserResults WHERE UserId = {0} AND (ResultDescription IS NULL OR ResultRecommendations IS NULL)",
                 userId);
 
-            // Теперь читаем только чистые записи
             var allResults = await _context.UserResults
                 .Include(r => r.Test)
                 .Where(r => r.UserId == user.Id)
@@ -47,7 +45,6 @@ namespace YouTestApp.Controllers
                 .OrderByDescending(r => r.CompletedAt)
                 .ToList();
 
-            // Подсчёт категорий
             var categoryCounts = new Dictionary<string, int>
             {
                 ["inner"] = 0,
